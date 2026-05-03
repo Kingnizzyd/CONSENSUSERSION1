@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+*.log
+
+node_modules
+
+.trae
+.vercel
+
+consensus/.next
+consensus/node_modules
+consensus/out
+consensus/.env
+consensus/.env.local
+

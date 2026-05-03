@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background: #0A0A0B;
+  color: #F2F2F5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Thin, brand-tinted scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #23232B; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #2F2F39; }
+
+@layer components {
+  .card {
+    @apply bg-surface border border-border rounded-2xl;
+  }
+  .card-hover {
+    @apply transition-colors hover:border-muted/50;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand hover:bg-brandDim text-white;
+  }
+  .btn-ghost {
+    @apply btn bg-elevated hover:bg-border text-text;
+  }
+  .btn-outline {
+    @apply btn border border-border hover:bg-elevated text-text;
+  }
+  .input {
+    @apply w-full bg-elevated border border-border rounded-xl px-4 py-2.5 text-text placeholder:text-muted focus:outline-none focus:border-brand transition-colors;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+/* OBS overlay route: forced transparent background */
+html.overlay, html.overlay body {
+  background: transparent !important;
+}
+
+/* Live pulse dot */
+.live-dot {
+  @apply inline-block w-2 h-2 rounded-full bg-brand;
+  box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7);
+  animation: livePulse 1.6s infinite;
+}
+@keyframes livePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); }
+  70%  { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+}
