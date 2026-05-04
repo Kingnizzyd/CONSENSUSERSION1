@@ -2,5 +2,5 @@
   "installCommand": "corepack enable && corepack prepare pnpm@9.15.5 --activate && if [ -d consensus ]; then cd consensus; fi; corepack pnpm install --frozen-lockfile",
   "buildCommand": "corepack enable && corepack prepare pnpm@9.15.5 --activate && if [ -d consensus ]; then cd consensus; fi; corepack pnpm run build",
   "devCommand": "corepack enable && corepack prepare pnpm@9.15.5 --activate && if [ -d consensus ]; then cd consensus; fi; corepack pnpm run dev",
-  "outputDirectory": ".next"
+  "outputDirectory": "consensus/.next"
 }
