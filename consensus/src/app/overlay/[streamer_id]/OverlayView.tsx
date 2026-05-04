@@ -16,6 +16,9 @@ export function OverlayView({ overlay, initialPoll }: Props) {
   const [poll, setPoll] = useState<PollWithTally | null>(initialPoll);
   const [split, setSplit] = useState(overlay?.audience_split ?? { A: 0, B: 0, TIE: 0 });
   const [updatedAt, setUpdatedAt] = useState<string>(overlay?.updated_at ?? new Date().toISOString());
+  const overlayId = overlay?.id;
+  const pollId = poll?.id;
+  const demoMode = isDemoMode();
 
   useEffect(() => {
     document.documentElement.classList.add("overlay");
@@ -23,21 +26,21 @@ export function OverlayView({ overlay, initialPoll }: Props) {
   }, []);
 
   useEffect(() => {
-    if (isDemoMode() || !overlay || !poll) return;
+    if (demoMode || !overlayId || !pollId) return;
     const supabase = createClient();
     const channel = supabase
-      .channel(`overlay-${overlay.id}`)
+      .channel(`overlay-${overlayId}`)
       .on(
         "postgres_changes",
-        { event: "*", schema: "public", table: "votes", filter: `poll_id=eq.${poll.id}` },
+        { event: "*", schema: "public", table: "votes", filter: `poll_id=eq.${pollId}` },
         async () => {
-          const { data } = await supabase.from("poll_tallies").select("*").eq("poll_id", poll.id).single();
+          const { data } = await supabase.from("poll_tallies").select("*").eq("poll_id", pollId).single();
           if (data) setPoll((prev) => (prev ? { ...prev, tally: data as any } : prev));
         }
       )
       .on(
         "postgres_changes",
-        { event: "UPDATE", schema: "public", table: "streamer_overlays", filter: `id=eq.${overlay.id}` },
+        { event: "UPDATE", schema: "public", table: "streamer_overlays", filter: `id=eq.${overlayId}` },
         (payload: any) => {
           if (payload.new?.audience_split) setSplit(payload.new.audience_split);
           if (payload.new?.updated_at) setUpdatedAt(payload.new.updated_at);
@@ -47,10 +50,10 @@ export function OverlayView({ overlay, initialPoll }: Props) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [overlay?.id, poll?.id]);
+  }, [demoMode, overlayId, pollId]);
 
   useEffect(() => {
-    if (!isDemoMode() || !overlay || !poll) return;
+    if (!demoMode || !overlayId || !pollId) return;
     const id = window.setInterval(() => {
       setUpdatedAt(new Date().toISOString());
       setSplit((s) => {
@@ -78,7 +81,7 @@ export function OverlayView({ overlay, initialPoll }: Props) {
       });
     }, 1800);
     return () => window.clearInterval(id);
-  }, [overlay?.id, poll?.id]);
+  }, [demoMode, overlayId, pollId]);
 
   if (!overlay || !poll) {
     return (

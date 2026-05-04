@@ -11,7 +11,6 @@ export const metadata: Metadata = {
     description: "The definitive scoreboard for cultural debates.",
     type: "website",
   },
-  themeColor: "#0A0A0B",
 };
 
 export const viewport: Viewport = {
